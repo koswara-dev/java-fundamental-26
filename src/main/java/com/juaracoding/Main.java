@@ -1,5 +1,7 @@
 package com.juaracoding;
 
+import com.juaracoding.oop.Fruit;
+
 public class Main {
     public static void main(String[] args) {
         System.out.println("Hello Juara!");
@@ -14,5 +16,6 @@ public class Main {
             System.out.println("Scope FOR");
             System.out.println(angka);
         }
+
     }
 }
