@@ -12,13 +12,13 @@ public class CalculatorTest {
 
     Calculator calculator;
 
-    @BeforeClass
+    @BeforeClass(alwaysRun = true)
     public void setup() {
         calculator = new Calculator();
         System.out.println("Setup before running tests");
     }
 
-    @BeforeMethod
+    @BeforeMethod(alwaysRun = true)
     public void beforeMethod() {
         System.out.println("Running before each test method");
     }
@@ -34,7 +34,7 @@ public class CalculatorTest {
         };
     }
 
-    @Test(dataProvider = "addData", priority = 1)
+    @Test(dataProvider = "addData", priority = 1, groups = "math")
     public void testAdd(int a, int b, int expected) {
         int result = calculator.add(a, b);
         Assert.assertEquals(result, expected);
@@ -46,7 +46,7 @@ public class CalculatorTest {
         return ExcelUtils.readExcelAsDataProvider(path, "Sheet1");
     }
 
-    @Test(dataProvider = "subtractData", priority = 2)
+    @Test(dataProvider = "subtractData", priority = 2, groups = "math")
     public void testSubtract(Object aObj, Object bObj, Object expectedObj) {
         int a = toInt(aObj);
         int b = toInt(bObj);
